@@ -42,6 +42,13 @@
   --grid-line: rgba(255, 255, 255, .035);
   --noise: .05;
   --firefly-a: .85;
+
+  /* 圆角与间距令牌 */
+  --r-card: 20px;
+  --r-panel: 24px;
+  --r-lg: 28px;
+  --r-pill: 999px;
+  --chip: rgba(255, 255, 255, .06);
 }
 
 html[data-color-mode="light"] {
@@ -84,4 +91,6 @@ html[data-color-mode="light"] {
   --grid-line: rgba(9, 65, 51, .045);
   --noise: .035;
   --firefly-a: .38;
+
+  --chip: rgba(255, 255, 255, .72);
 }

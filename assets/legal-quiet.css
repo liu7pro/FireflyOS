@@ -1,0 +1,54 @@
+/* FireflyOS · 法律页安静排版
+   关闭环境动效与自定义光标，只保留可读性相关的排版与导航。 */
+
+body.legal-page .bg-scene,
+body.legal-page .page-curtain,
+body.legal-page #fireflies {
+  display: none !important;
+}
+
+body.legal-page .cursor-ring,
+body.legal-page .cursor-dot,
+body.legal-page .cursor-spark {
+  display: none !important;
+}
+
+html.cursor-ready body.legal-page,
+html.cursor-ready body.legal-page a,
+html.cursor-ready body.legal-page button,
+html.cursor-ready body.legal-page [role="button"] {
+  cursor: auto !important;
+}
+
+html.cursor-ready body.legal-page a,
+html.cursor-ready body.legal-page button {
+  cursor: pointer !important;
+}
+
+body.legal-page [data-reveal] {
+  opacity: 1;
+  translate: none;
+  transition: none;
+}
+
+body.legal-page .scroll-progress {
+  display: none !important;
+}
+
+body.legal-page .back-top {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+body.legal-page .back-top:hover {
+  box-shadow: none;
+  transform: none;
+}
+
+body.legal-page .btn::after {
+  display: none;
+}
+
+/* 目录锚点在导航固定时不被遮挡 */
+body.legal-page .legal-section { scroll-margin-top: 104px; }

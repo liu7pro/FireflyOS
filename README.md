@@ -13,16 +13,30 @@ FireflyOS 是 DomeOS Team 打造的 Windows 精简优化版本，覆盖 Windows 
 ```
 .
 ├── index.html          首页
+├── about.html          关于 FireflyOS
+├── legal.html          用户协议与隐私政策
 ├── 404.html            404 页面
 ├── .nojekyll           关闭 Jekyll 处理
+├── en/
+│   ├── index.html      英文首页
+│   ├── about.html      英文关于页
+│   └── legal.html      英文用户协议与隐私政策
 └── assets/
     ├── theme.css       深浅色主题令牌
     ├── style.css       站点样式
+    ├── evolve.css      超进化视觉层（首屏氛围、编辑式章节）
+    ├── glass-finish.css 液态玻璃表面
+    ├── nav-unify.css   导航统一布局
+    ├── legal-quiet.css 法律页安静排版
     ├── main.js         主题切换、交互与萤火粒子
+    ├── glass-pointer.js 流萤光标
     ├── logo.svg        站点图标
     ├── emblem.svg      首屏流萤徽标
+    ├── og-cover.png    社交分享封面
     └── people/         鸣谢名单头像
 ```
+
+中英文页面一一对应：每页都有唯一 title / description、canonical、og 标签，并通过 `hreflang` 互指。
 
 ## 深浅色模式
 

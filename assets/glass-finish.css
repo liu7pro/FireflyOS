@@ -1,5 +1,6 @@
 /* Liquid glass finish: surface paint only; existing spacing and geometry stay intact. */
-:is(.spec-panel, .spec-item, .card, .version-card, .thanks-card, .quote-panel, .cta-panel, .hero-badge) {
+:is(.spec-panel, .spec-item, .card, .version-card, .thanks-card, .quote-panel, .cta-panel,
+    .hero-badge, .hero-panel, .compare-panel, .member, .about-intro, .page-meta span) {
   -webkit-backdrop-filter: blur(24px) saturate(168%);
   backdrop-filter: blur(24px) saturate(168%);
   background-color: rgba(255, 255, 255, .045);
@@ -7,15 +8,18 @@
   outline-offset: -1px;
   transition: background-color .22s ease, outline-color .22s ease, box-shadow .22s ease;
 }
-:is(.spec-panel, .spec-item, .card, .version-card, .thanks-card, .quote-panel, .cta-panel, .hero-badge):hover {
+:is(.spec-panel, .spec-item, .card, .version-card, .thanks-card, .quote-panel, .cta-panel,
+    .hero-badge, .hero-panel, .compare-panel, .member, .about-intro, .page-meta span):hover {
   background-color: rgba(255, 255, 255, .075);
   outline-color: rgba(255, 255, 255, .30);
 }
-html[data-color-mode="light"] :is(.spec-panel, .spec-item, .card, .version-card, .thanks-card, .quote-panel, .cta-panel, .hero-badge) {
+html[data-color-mode="light"] :is(.spec-panel, .spec-item, .card, .version-card, .thanks-card, .quote-panel, .cta-panel,
+    .hero-badge, .hero-panel, .compare-panel, .member, .about-intro, .page-meta span) {
   background-color: rgba(255, 255, 255, .20);
   outline-color: rgba(255, 255, 255, .76);
 }
-html[data-color-mode="light"] :is(.spec-panel, .spec-item, .card, .version-card, .thanks-card, .quote-panel, .cta-panel, .hero-badge):hover {
+html[data-color-mode="light"] :is(.spec-panel, .spec-item, .card, .version-card, .thanks-card, .quote-panel, .cta-panel,
+    .hero-badge, .hero-panel, .compare-panel, .member, .about-intro, .page-meta span):hover {
   background-color: rgba(255, 255, 255, .32);
   outline-color: rgba(255, 255, 255, .96);
 }
@@ -39,4 +43,4 @@ html[data-color-mode="light"] body > .wrap {
   border-color: rgba(255,255,255,.86);
   box-shadow: 0 28px 76px -48px rgba(30,55,90,.26), inset 0 1px 0 rgba(255,255,255,.96);
 }
-@media (prefers-reduced-motion: reduce) { :is(.spec-panel, .spec-item, .card, .version-card, .thanks-card, .quote-panel, .cta-panel, .hero-badge) { transition: none; } }
+@media (prefers-reduced-motion: reduce) { :is(.spec-panel, .spec-item, .card, .version-card, .thanks-card, .quote-panel, .cta-panel, .hero-badge, .hero-panel, .compare-panel, .member, .about-intro, .page-meta span) { transition: none; } }

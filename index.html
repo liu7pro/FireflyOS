@@ -5,11 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>FireflyOS — 让 Windows 重新发光</title>
 <meta name="description" content="FireflyOS 是 DomeOS Team 打造的 Windows 精简优化版本，以流萤为主题，覆盖 Windows 7 / 8.1 / 10 / 11，在不牺牲核心功能的前提下降低系统占用。" />
+<link rel="canonical" href="https://liu7pro.github.io/FireflyOS/" />
 <meta name="theme-color" content="#060a10" id="themeColor" />
 <meta name="color-scheme" content="dark light" />
 <meta property="og:type" content="website" />
+<meta property="og:site_name" content="FireflyOS" />
 <meta property="og:title" content="FireflyOS — 让 Windows 重新发光" />
 <meta property="og:description" content="DomeOS Team 出品的 Windows 精简优化版本，以流萤为主题，覆盖 Windows 7 / 8.1 / 10 / 11。飞萤扑火，向死而生。" />
+<meta property="og:url" content="https://liu7pro.github.io/FireflyOS/" />
+<meta property="og:image" content="https://liu7pro.github.io/FireflyOS/assets/og-cover.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="FireflyOS — 让 Windows 重新发光" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="FireflyOS — 让 Windows 重新发光" />
+<meta name="twitter:description" content="DomeOS Team 出品的 Windows 精简优化版本，以流萤为主题，覆盖 Windows 7 / 8.1 / 10 / 11。" />
+<meta name="twitter:image" content="https://liu7pro.github.io/FireflyOS/assets/og-cover.png" />
+<link rel="alternate" hreflang="zh-CN" href="https://liu7pro.github.io/FireflyOS/" />
+<link rel="alternate" hreflang="en" href="https://liu7pro.github.io/FireflyOS/en/" />
+<link rel="alternate" hreflang="x-default" href="https://liu7pro.github.io/FireflyOS/" />
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
 <script>
   (function () {
@@ -22,14 +38,17 @@
     } catch (e) {}
   })();
 </script>
+<noscript><style>[data-reveal]{opacity:1;translate:none}</style></noscript>
 <style>html{background:#060a10}html[data-color-mode="light"]{background:#f3faf6}</style>
-<link rel="stylesheet" href="assets/theme.css" />
-<link rel="stylesheet" href="assets/style.css?v=10" />
-<link rel="stylesheet" href="assets/evolve.css?v=2" />
-<link rel="stylesheet" href="assets/glass-finish.css?v=1" />
-<link rel="stylesheet" href="assets/nav-unify.css?v=1" />
+<link rel="stylesheet" href="assets/theme.css?v=12" />
+<link rel="stylesheet" href="assets/style.css?v=11" />
+<link rel="stylesheet" href="assets/evolve.css?v=3" />
+<link rel="stylesheet" href="assets/glass-finish.css?v=2" />
+<link rel="stylesheet" href="assets/nav-unify.css?v=2" />
 </head>
 <body>
+
+<a class="skip-link" href="#main">跳到主内容</a>
 
 <div class="page-curtain" aria-hidden="true"></div>
 
@@ -38,7 +57,7 @@
 
 <header class="site-header" id="siteHeader">
   <div class="nav-inner">
-    <a class="brand" href="#" aria-label="FireflyOS 首页">
+    <a class="brand" href="index.html" aria-label="FireflyOS 首页">
       <img src="assets/logo.svg" alt="" />
       <span>FireflyOS</span>
     </a>
@@ -46,10 +65,11 @@
     <nav class="nav-links" id="navLinks" aria-label="主导航">
       <span class="nav-hover" aria-hidden="true"></span>
       <a href="#features">特性</a>
+      <a href="#compare">对比</a>
       <a href="#versions">版本</a>
       <a href="#download">下载</a>
-      <a href="https://liu7pro.github.io/DomeOS-Team/">关于</a>
-      <a class="nav-privacy" href="https://liu7pro.github.io/DomeOS-Team/legal.html" aria-label="用户协议与隐私政策">
+      <a href="about.html">关于</a>
+      <a class="nav-privacy" href="legal.html" aria-label="用户协议与隐私政策">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 4.5-3.4 8.6-8 9.5C7.4 20.6 4 16.5 4 12V7l8-4z" /><path d="m9 12 2 2 4-4" /></svg>
         隐私
       </a>
@@ -73,40 +93,52 @@
   </div>
 </header>
 
-<main>
+<main id="main">
   <section class="hero">
-    <div class="container">
-      <div class="hero-mark" aria-hidden="true">
-        <span class="ring"></span>
-        <span class="ring r2"></span>
-        <img src="assets/emblem.svg" alt="" />
-        <span class="spark s1"></span>
-        <span class="spark s2"></span>
-        <span class="spark s3"></span>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="hero-badge">
+          <img src="assets/logo.svg" alt="" />
+          <b>DomeOS Team</b> 出品 · 流萤主题
+        </div>
+
+        <h1>FireflyOS</h1>
+        <p class="lead">
+          让 Windows 轻一点，也亮一点。<br />
+          在不牺牲核心功能的前提下，<strong>把系统里不必要的负担拿掉</strong>。
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://pan.legspcpd.top/s/m5fM" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12" /><path d="m7 10 5 5 5-5" /><path d="M5 21h14" /></svg>
+            获取 FireflyOS
+          </a>
+          <a class="btn btn-ghost" href="#features">了解特性</a>
+        </div>
+
+        <p class="hero-note">官方网站 liu7pro.github.io/FireflyOS · 建议使用 PC 访问</p>
       </div>
 
-      <div class="hero-badge">
-        <img src="assets/logo.svg" alt="" />
-        <b>DomeOS Team</b> 出品 · 流萤主题
+      <div class="hero-panel" data-reveal style="--d:.08s">
+        <div class="hero-mark" aria-hidden="true">
+          <span class="ring"></span>
+          <span class="ring r2"></span>
+          <img src="assets/emblem.svg" alt="" />
+          <span class="spark s1"></span>
+          <span class="spark s2"></span>
+          <span class="spark s3"></span>
+        </div>
+
+        <ul class="hero-chips">
+          <li>精简预装</li>
+          <li>保留核心</li>
+          <li>降低占用</li>
+        </ul>
+
+        <p class="hero-caption">Windows 7 / 8.1 / 10 / 11</p>
       </div>
 
-      <h1>FireflyOS</h1>
-      <p class="lead">
-        让 Windows 轻一点，也亮一点。<br />
-        在不牺牲核心功能的前提下，<strong>把系统里不必要的负担拿掉</strong>。
-      </p>
-
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="https://pan.legspcpd.top/s/m5fM" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12" /><path d="m7 10 5 5 5-5" /><path d="M5 21h14" /></svg>
-          获取 FireflyOS
-        </a>
-        <a class="btn btn-ghost" href="#features">了解特性</a>
-      </div>
-
-      <p class="hero-note">官方网站 liu7pro.github.io/FireflyOS · 建议使用 PC 访问</p>
-
-      <div class="spec-panel" data-reveal>
+      <div class="spec-panel" data-reveal style="--d:.12s">
         <div class="spec-item">
           <span>覆盖版本</span>
           <b>Windows 7 / 8.1 / 10 / 11</b>
@@ -177,6 +209,66 @@
           <h3>持续维护</h3>
           <p>由 DomeOS Team 持续跟进与修正，版本信息统一在官网发布。</p>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="compare">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">What Changes</span>
+        <h2 class="section-title">保留什么，拿走什么</h2>
+        <p class="section-sub">不做另一套系统，只在原版的结构里删去不需要的部分。</p>
+      </div>
+
+      <div class="compare-grid">
+        <div class="compare-panel" data-reveal style="--d:.02s">
+          <h3><span class="dot"></span>保留</h3>
+          <p>系统能正常用、能长期用，是精简的前提。</p>
+          <ul class="check-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="m8.4 12.2 2.4 2.4 4.8-5" /></svg>
+              常用功能与驱动程序
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="m8.4 12.2 2.4 2.4 4.8-5" /></svg>
+              Windows 更新能力
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="m8.4 12.2 2.4 2.4 4.8-5" /></svg>
+              核心组件与系统服务
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="m8.4 12.2 2.4 2.4 4.8-5" /></svg>
+              日常软件与游戏兼容性
+            </li>
+          </ul>
+        </div>
+
+        <span class="vs-badge" aria-hidden="true">VS</span>
+
+        <div class="compare-panel is-removed" data-reveal style="--d:.06s">
+          <h3><span class="dot"></span>精简</h3>
+          <p>只处理对日常使用没有帮助的部分。</p>
+          <ul class="check-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M8.5 12h7" /></svg>
+              冗余预装应用
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M8.5 12h7" /></svg>
+              不必要的后台服务
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M8.5 12h7" /></svg>
+              推荐内容与广告位
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M8.5 12h7" /></svg>
+              冗余计划任务与常驻项
+            </li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -291,7 +383,7 @@
         </div>
         <div class="cta-actions">
           <a class="btn btn-primary" href="https://pan.legspcpd.top/s/m5fM" target="_blank" rel="noopener">获取 iso 安装镜像</a>
-          <a class="btn btn-ghost" href="https://liu7pro.github.io/DomeOS-Team/">了解团队</a>
+          <a class="btn btn-ghost" href="about.html">了解 FireflyOS</a>
         </div>
       </div>
     </div>
@@ -301,7 +393,7 @@
 <footer class="site-footer">
   <div class="container footer-inner">
     <div class="footer-brand">
-      <a class="brand" href="#">
+      <a class="brand" href="index.html">
         <img src="assets/logo.svg" alt="" />
         <span>FireflyOS</span>
       </a>
@@ -321,9 +413,9 @@
     </div>
     <div class="footer-col">
       <h4>关于</h4>
-      <a href="https://liu7pro.github.io/DomeOS-Team/">关于团队</a>
-      <a href="https://liu7pro.github.io/DomeOS-Team/legal.html">用户协议与隐私</a>
-      <a href="#versions">系统要求</a>
+      <a href="about.html">关于 FireflyOS</a>
+      <a href="legal.html">用户协议与隐私</a>
+      <a href="https://liu7pro.github.io/DomeOS-Team/">DomeOS Team</a>
     </div>
     <div class="footer-col">
       <h4>友情链接</h4>
@@ -334,20 +426,20 @@
     </div>
   </div>
   <div class="container footer-bottom">
-    <a class="footer-lang" href="en/index.html">
+    <a class="footer-lang" href="en/index.html" hreflang="en">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18" /></svg>
       中文（简体）
     </a>
     <div class="footer-legal">
-      <a href="https://liu7pro.github.io/DomeOS-Team/legal.html">隐私</a>
-      <a href="https://liu7pro.github.io/DomeOS-Team/legal.html">使用条款</a>
-      <a href="https://liu7pro.github.io/DomeOS-Team/about.html">商标</a>
-      <a href="https://liu7pro.github.io/DomeOS-Team/">© <span id="year">2026</span> DomeOS Team</a>
+      <a href="legal.html">隐私</a>
+      <a href="legal.html">使用条款</a>
+      <a href="about.html">商标</a>
+      <a href="index.html">© <span id="year">2026</span> DomeOS Team</a>
     </div>
   </div>
 </footer>
 
-<script src="assets/main.js?v=12"></script>
+<script src="assets/main.js?v=13"></script>
 <script src="assets/glass-pointer.js?v=1"></script>
 </body>
 </html>
