@@ -2,22 +2,22 @@
 :is(.spec-panel, .spec-item, .card, .version-card, .thanks-card, .quote-panel, .cta-panel, .hero-badge) {
   -webkit-backdrop-filter: blur(24px) saturate(168%);
   backdrop-filter: blur(24px) saturate(168%);
-  background-color: rgba(255, 255, 255, .045);
-  outline: 1px solid rgba(255, 255, 255, .16);
+  background-color: rgba(255, 255, 255, .06);
+  outline: 1px solid rgba(255, 255, 255, .20);
   outline-offset: -1px;
   transition: background-color .22s ease, outline-color .22s ease, box-shadow .22s ease;
 }
 :is(.spec-panel, .spec-item, .card, .version-card, .thanks-card, .quote-panel, .cta-panel, .hero-badge):hover {
-  background-color: rgba(255, 255, 255, .075);
-  outline-color: rgba(255, 255, 255, .30);
+  background-color: rgba(255, 255, 255, .11);
+  outline-color: rgba(255, 255, 255, .40);
 }
 html[data-color-mode="light"] :is(.spec-panel, .spec-item, .card, .version-card, .thanks-card, .quote-panel, .cta-panel, .hero-badge) {
-  background-color: rgba(255, 255, 255, .20);
-  outline-color: rgba(255, 255, 255, .76);
+  background-color: rgba(255, 255, 255, .23);
+  outline-color: rgba(255, 255, 255, .82);
 }
 html[data-color-mode="light"] :is(.spec-panel, .spec-item, .card, .version-card, .thanks-card, .quote-panel, .cta-panel, .hero-badge):hover {
-  background-color: rgba(255, 255, 255, .32);
-  outline-color: rgba(255, 255, 255, .96);
+  background-color: rgba(255, 255, 255, .35);
+  outline-color: rgba(255, 255, 255, .98);
 }
 
 /* 404 pages use the same glass material without changing their placement. */
