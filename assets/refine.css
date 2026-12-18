@@ -1,0 +1,267 @@
+/* ============================================================
+   FireflyOS / DomeOS-Next — 精修视觉层
+   排在所有样式表之后加载，只做覆盖与补强。
+   重点：Hero 层级、卡片质感、版本卡节奏、鸣谢与 CTA。
+   颜色全部走 theme.css 的语义令牌，深浅主题自动适配。
+   ============================================================ */
+
+:root {
+  --ink: 255, 255, 255;
+  --r-card: 18px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html[data-color-mode="light"] {
+  --ink: 10, 30, 50;
+}
+
+/* ---------- Hero ---------- */
+.hero-badge {
+  margin-bottom: 24px;
+}
+
+.hero h1 {
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.hero .lead {
+  max-width: 640px;
+  margin-top: 24px;
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+
+.hero-actions {
+  margin-top: 34px;
+}
+
+.hero-note {
+  margin-top: 18px;
+}
+
+/* ---------- 规格面板 ---------- */
+.spec-panel {
+  border-radius: var(--r-card);
+  border-color: var(--border);
+  background: var(--surface);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: var(--shadow);
+}
+
+.spec-item {
+  transition: background-color 0.25s ease;
+}
+
+.spec-item:hover {
+  background: var(--surface-2);
+}
+
+/* ---------- 区块标题 ---------- */
+.section {
+  padding-top: 112px;
+}
+
+.section-head {
+  margin-bottom: 48px;
+}
+
+.section-title {
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.section-sub {
+  margin-top: 16px;
+  font-size: 15.5px;
+  line-height: 1.75;
+}
+
+/* ---------- 卡片基类 ---------- */
+.card,
+.version-card,
+.thanks-card,
+.cta-panel,
+.quote-panel {
+  border-color: var(--border);
+  background: var(--surface);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+}
+
+.card {
+  padding: 30px 26px 28px;
+  border-radius: var(--r-card);
+  transition: border-color 0.3s ease, transform 0.4s var(--ease-out),
+    background-color 0.3s ease, box-shadow 0.4s ease;
+}
+
+.card:hover {
+  border-color: var(--accent);
+  background: var(--surface-2);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+.card-index {
+  width: 34px;
+  height: 34px;
+  margin-bottom: 18px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  transition: transform 0.35s cubic-bezier(0.34, 1.4, 0.64, 1),
+    background-color 0.3s ease;
+}
+
+.card:hover .card-index {
+  transform: scale(1.08) rotate(-4deg);
+  background: var(--accent-g);
+}
+
+.card h3 {
+  font-size: 18px;
+  letter-spacing: -0.015em;
+}
+
+.card p {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.78;
+}
+
+/* ---------- 版本卡 ---------- */
+.version-card {
+  border-radius: var(--r-card);
+  padding: 26px 22px;
+  transition: border-color 0.3s ease, transform 0.4s var(--ease-out),
+    background-color 0.3s ease, box-shadow 0.4s ease;
+}
+
+.version-card:hover {
+  border-color: var(--accent);
+  background: var(--surface-2);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.version-card .v-num {
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 鸣谢卡 ---------- */
+.thanks-card,
+.member {
+  transition: border-color 0.3s ease, background-color 0.3s ease,
+    transform 0.35s var(--ease-out);
+}
+
+.thanks-card:hover,
+.member:hover {
+  transform: translateY(-2px);
+}
+
+.avatar {
+  transition: transform 0.35s var(--ease-out), box-shadow 0.3s ease;
+}
+
+.member:hover .avatar,
+.thanks-card:hover .avatar {
+  transform: scale(1.06);
+  box-shadow: 0 0 0 4px var(--accent-g);
+}
+
+/* ---------- 引言 ---------- */
+.quote-panel {
+  border-radius: var(--r-card);
+  padding: 56px 36px;
+}
+
+.quote-panel q {
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* ---------- CTA ---------- */
+.cta-panel {
+  border-radius: var(--r-card);
+  padding: 36px 38px;
+  transition: border-color 0.3s ease, box-shadow 0.4s ease;
+}
+
+.cta-panel:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+}
+
+.cta-text h2 {
+  letter-spacing: -0.025em;
+}
+
+/* ---------- 按钮：统一按压反馈 ---------- */
+.btn {
+  transition: background-color 0.25s ease, border-color 0.25s ease,
+    color 0.25s ease, transform 0.25s var(--ease-out), box-shadow 0.25s ease,
+    filter 0.25s ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+/* ---------- 选中态 ---------- */
+::selection {
+  background: var(--accent-g);
+  color: var(--text);
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 900px) {
+  .section {
+    padding-top: 92px;
+  }
+}
+
+@media (max-width: 760px) {
+  .section {
+    padding-top: 78px;
+  }
+
+  .section-head {
+    margin-bottom: 34px;
+  }
+
+  .cta-panel {
+    padding: 28px 24px;
+  }
+
+  .quote-panel {
+    padding: 40px 24px;
+  }
+}
+
+@media (max-width: 560px) {
+  .card {
+    padding: 24px 22px;
+  }
+
+  .version-card {
+    padding: 22px 20px;
+  }
+}
+
+/* ---------- 尊重减少动效偏好 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card-index,
+  .version-card,
+  .member,
+  .thanks-card,
+  .avatar,
+  .btn {
+    transition: none !important;
+    transform: none !important;
+  }
+}
