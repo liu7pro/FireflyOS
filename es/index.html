@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es" data-color-mode="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FireflyOS — haz que Windows vuelva a brillar</title>
+<meta name="description" content="FireflyOS es la versión de Windows simplificada y optimizada creada por DomeOS Team, con temática de luciérnaga, que cubre Windows 7 / 8.1 / 10 / 11 y reduce el consumo del sistema sin sacrificar las funciones esenciales." />
+<meta name="theme-color" content="#060a10" id="themeColor" />
+<meta name="color-scheme" content="dark light" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="FireflyOS — haz que Windows vuelva a brillar" />
+<meta property="og:description" content="Versión de Windows simplificada y optimizada de DomeOS Team, con temática de luciérnaga, que cubre Windows 7 / 8.1 / 10 / 11. La luciérnaga se lanza al fuego y renace de la muerte." />
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml" />
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('ff-theme');
+      var mode = saved === 'light' || saved === 'dark'
+        ? saved
+        : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-color-mode', mode);
+    } catch (e) {}
+  })();
+</script>
+<style>html{background:#060a10}html[data-color-mode="light"]{background:#f3faf6}</style>
+<link rel="stylesheet" href="../assets/theme.css" />
+<link rel="stylesheet" href="../assets/style.css?v=10" />
+<link rel="stylesheet" href="../assets/evolve.css?v=2" />
+<link rel="stylesheet" href="../assets/glass-finish.css?v=2" />
+<link rel="stylesheet" href="../assets/nav-unify.css?v=2" />
+<link rel="stylesheet" href="../assets/refine.css?v=2" />
+<link rel="alternate" hreflang="zh-CN" href="https://liu7pro.github.io/FireflyOS/">
+<link rel="alternate" hreflang="en" href="https://liu7pro.github.io/FireflyOS/en/">
+<link rel="alternate" hreflang="ja" href="https://liu7pro.github.io/FireflyOS/ja/">
+<link rel="alternate" hreflang="ko" href="https://liu7pro.github.io/FireflyOS/ko/">
+<link rel="alternate" hreflang="es" href="https://liu7pro.github.io/FireflyOS/es/">
+<link rel="alternate" hreflang="fr" href="https://liu7pro.github.io/FireflyOS/fr/">
+<link rel="alternate" hreflang="de" href="https://liu7pro.github.io/FireflyOS/de/">
+<link rel="alternate" hreflang="ru" href="https://liu7pro.github.io/FireflyOS/ru/">
+<link rel="alternate" hreflang="zh-TW" href="https://liu7pro.github.io/FireflyOS/zh-TW/">
+<link rel="alternate" hreflang="x-default" href="https://liu7pro.github.io/FireflyOS/">
+<link rel="stylesheet" href="../assets/kit/kit.css">
+</head>
+<body>
+
+<div class="page-curtain" aria-hidden="true"></div>
+
+<div class="bg-scene" aria-hidden="true"></div>
+<canvas id="fireflies" aria-hidden="true"></canvas>
+
+<header class="site-header" id="siteHeader">
+  <div class="nav-inner">
+    <a class="brand" href="#" aria-label="Inicio de FireflyOS">
+      <img src="../assets/logo.svg" alt="" />
+      <span>FireflyOS</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
+      <span class="nav-hover" aria-hidden="true"></span>
+      <a href="#features">Características</a>
+      <a href="#versions">Versión</a>
+      <a href="#download">Descargar</a>
+      <a href="https://liu7pro.github.io/DomeOS-Team/es/">Acerca de</a>
+      <a class="nav-privacy" href="https://liu7pro.github.io/DomeOS-Team/es/legal.html" aria-label="Acuerdo de usuario y política de privacidad">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 4.5-3.4 8.6-8 9.5C7.4 20.6 4 16.5 4 12V7l8-4z" /><path d="m9 12 2 2 4-4" /></svg>
+        Privacidad
+      </a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar entre modo claro y oscuro" aria-pressed="false">
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="4.2" />
+          <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4" />
+        </svg>
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.5 14.3A8.6 8.6 0 0 1 9.7 3.5a8.6 8.6 0 1 0 10.8 10.8Z" />
+        </svg>
+      </button>
+      <a class="btn btn-primary btn-sm" href="https://pan.legspcpd.top/s/OBcO" target="_blank" rel="noopener">Descargar</a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir el menú" aria-expanded="false" aria-controls="navLinks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <div class="hero-mark" aria-hidden="true">
+        <span class="ring"></span>
+        <span class="ring r2"></span>
+        <img src="../assets/emblem.svg" alt="" />
+        <span class="spark s1"></span>
+        <span class="spark s2"></span>
+        <span class="spark s3"></span>
+      </div>
+
+      <div class="hero-badge">
+        <img src="../assets/logo.svg" alt="" />
+        <b>DomeOS Team</b> Una creación · Temática de luciérnaga
+      </div>
+
+      <h1>FireflyOS</h1>
+      <p class="lead">
+        Para que Windows sea algo más ligero y algo más brillante.<br />
+        Sin sacrificar las funciones esenciales,<strong>Eliminar las cargas innecesarias del sistema</strong>.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://pan.legspcpd.top/s/OBcO" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12" /><path d="m7 10 5 5 5-5" /><path d="M5 21h14" /></svg>
+          Obtener FireflyOS
+        </a>
+        <a class="btn btn-ghost" href="#features">Conocer las funciones</a>
+      </div>
+
+      <p class="hero-note">Sitio web oficial liu7pro.github.io/FireflyOS · Se recomienda visitarlo desde un PC</p>
+
+      <div class="spec-panel" data-reveal>
+        <div class="spec-item">
+          <span>Versiones cubiertas</span>
+          <b>Windows 7 / 8.1 / 10 / 11</b>
+        </div>
+        <div class="spec-item">
+          <span>Criterios de diseño</span>
+          <b><em>Ligero</em> · <em>Estable</em> · <em>Nativo</em></b>
+        </div>
+        <div class="spec-item">
+          <span>Puntos en común</span>
+          <b>Simplifica las preinstalaciones y las cargas en segundo plano, y conserva las funciones esenciales</b>
+        </div>
+        <div class="spec-item">
+          <span>Equipo de mantenimiento</span>
+          <b>DomeOS Team</b>
+        </div>
+      </div>
+
+      <div class="scroll-cue" aria-hidden="true">
+        <span>Scroll</span>
+        <i></i>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Design Principles</span>
+        <h2 class="section-title">Simplificado, pero sin que falte nada</h2>
+        <p class="section-sub">FireflyOS modifica las cargas invisibles del sistema, no las funciones que usas cada día.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card" data-reveal style="--d:.02s">
+          <span class="card-index">01</span>
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.6" /><circle cx="6" cy="18" r="2.6" /><path d="M8.2 7.6 20 19M8.2 16.4 20 5" /></svg></div>
+          <h3>Preinstalación simplificada</h3>
+          <p>Elimina las aplicaciones redundantes y los servicios en segundo plano innecesarios, y reduce el consumo en el arranque y en reposo.</p>
+        </article>
+        <article class="card" data-reveal style="--d:.06s">
+          <span class="card-index">02</span>
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5.6c0 4.3 2.9 8.1 7 9.4 4.1-1.3 7-5.1 7-9.4V6l-7-3Z" /><path d="m9 12 2.1 2.1L15.3 10" /></svg></div>
+          <h3>Se conserva lo esencial</h3>
+          <p>Las funciones habituales, los controladores y la capacidad de actualización se conservan íntegramente, por lo que el uso diario no se ve afectado.</p>
+        </article>
+        <article class="card" data-reveal style="--d:.1s">
+          <span class="card-index">03</span>
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17c3.4 0 4.6-3.2 5.4-6.4C10.2 7.4 11.3 4 15 4c2.5 0 4 1.6 4 3.7 0 2.3-1.6 3.6-3.3 4.6" /><path d="M4 20h4.5" /><path d="M4 14h2.8" /></svg></div>
+          <h3>Reducir el consumo</h3>
+          <p>Optimización de la memoria, la CPU y el disco para que los equipos antiguos también funcionen con fluidez.</p>
+        </article>
+        <article class="card" data-reveal style="--d:.02s">
+          <span class="card-index">04</span>
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="4.5" width="17.6" height="12.5" rx="2.2" /><path d="M9 21h6M12 17v4" /></svg></div>
+          <h3>Experiencia nativa</h3>
+          <p>Conserva la interacción y el aspecto visual originales de Windows; no hace falta volver a aprender ninguna operación.</p>
+        </article>
+        <article class="card" data-reveal style="--d:.06s">
+          <span class="card-index">05</span>
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2.2" /><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7" /><path d="M12 14.6v2" /></svg></div>
+          <h3>Estabilidad ante todo</h3>
+          <p>Los cambios son comedidos, con la estabilidad como objetivo prioritario, sin sacrificar la fiabilidad en aras de la simplificación.</p>
+        </article>
+        <article class="card" data-reveal style="--d:.1s">
+          <span class="card-index">06</span>
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 6.3" /><path d="M20 5v6h-6" /></svg></div>
+          <h3>Mantenimiento continuo</h3>
+          <p>DomeOS Team se encarga del seguimiento y las correcciones continuas, y la información de versiones se publica siempre en el sitio web oficial.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="versions">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Versions</span>
+        <h2 class="section-title">Cuatro versiones, una misma ruta</h2>
+        <p class="section-sub">De los sistemas clásicos a los modernos, un mismo enfoque de simplificación.</p>
+      </div>
+
+      <div class="versions">
+        <article class="version-card" data-reveal style="--d:.02s">
+          <div class="v-num">7<small>Versión clásica</small></div>
+          <p class="v-desc">Versión ligera pensada para los dispositivos que siguen usando Windows 7.</p>
+          <span class="v-maker">Creado por · VMwareLY14</span>
+        </article>
+        <article class="version-card" data-reveal style="--d:.06s">
+          <div class="v-num">8.1<small>Versión clásica</small></div>
+          <p class="v-desc">Conserva la agilidad de 8.1 y elimina las cargas en segundo plano que sobran.</p>
+          <span class="v-maker">Creado por · VMwareLY14</span>
+        </article>
+        <article class="version-card" data-reveal style="--d:.1s">
+          <div class="v-num">10<small>Versión moderna</small></div>
+          <p class="v-desc">Pensado para los equipos más habituales, con un equilibrio entre compatibilidad y consumo del sistema.</p>
+          <span class="v-maker">Creado por · wslaoliu7a</span>
+        </article>
+        <article class="version-card" data-reveal style="--d:.14s">
+          <div class="v-num">11<small>Versión moderna</small></div>
+          <p class="v-desc">Resta sobre Windows 11 y conserva la experiencia moderna completa.</p>
+          <span class="v-maker">Creado por · wslaoliu7a</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="quote-panel" data-reveal>
+        <q>La luciérnaga se lanza al fuego y renace de la muerte.</q>
+        <span>— Luciérnaga</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="thanks">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Acknowledgements</span>
+        <h2 class="section-title">Lista de agradecimientos</h2>
+        <p class="section-sub">Cada chispa de luciérnaga viene de una persona concreta. Gracias a los amigos que han participado en la creación, han aportado sugerencias y han apoyado el proyecto.</p>
+      </div>
+
+      <div class="thanks-grid">
+        <a class="thanks-card" href="https://space.bilibili.com/1834614293" target="_blank" rel="noopener" data-reveal style="--d:.02s">
+          <img src="../assets/people/wslaoliu7a.jpg" alt="" />
+          <div><b>wslaoliu7a</b><span>Creador de DomeOS-Next &amp; FireflyOS 10/11</span></div>
+        </a>
+        <a class="thanks-card" href="https://space.bilibili.com/1227511340" target="_blank" rel="noopener" data-reveal style="--d:.05s">
+          <img src="../assets/people/vmwarely14.jpg" alt="" />
+          <div><b>VMwareLY14</b><span>Creador de FireflyOS 7/8.1</span></div>
+        </a>
+        <a class="thanks-card" href="https://space.bilibili.com/1995157657" target="_blank" rel="noopener" data-reveal style="--d:.08s">
+          <img src="../assets/people/cangqiong01.jpg" alt="" />
+          <div><b>CangQiong01</b><span>Obra representativa: DomeOS-2301</span></div>
+        </a>
+        <a class="thanks-card" href="https://space.bilibili.com/3493112219437191" target="_blank" rel="noopener" data-reveal style="--d:.02s">
+          <img src="../assets/people/szyiye.jpg" alt="" />
+          <div><b>szyiye</b><span>Enviar sugerencias para FireflyOS &amp; DomeOS-Next</span></div>
+        </a>
+        <a class="thanks-card" href="https://space.bilibili.com/1614911881" target="_blank" rel="noopener" data-reveal style="--d:.05s">
+          <img src="../assets/people/legspcpd.jpg" alt="" />
+          <div><b>LegspCpd</b><span>Proveedor pan.legspcpd.top</span></div>
+        </a>
+        <a class="thanks-card" href="https://github.com/Fantasy-XY808" target="_blank" rel="noopener" data-reveal style="--d:.08s">
+          <img src="../assets/people/fantasy-xy808.jpg" alt="" />
+          <div><b>Fantasy-XY808</b><span>Creador de Soto Player-Community</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="special-thanks">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Special Thanks</span>
+        <h2 class="section-title">Agradecimientos especiales</h2>
+        <p class="section-sub">Gracias a los amigos que han aportado herramientas y materiales para FireflyOS.</p>
+      </div>
+
+      <div class="thanks-grid two">
+        <a class="thanks-card" href="https://space.bilibili.com/449530793" target="_blank" rel="noopener" data-reveal style="--d:.02s">
+          <img src="../assets/people/elevator5500ap.jpg" alt="" />
+          <div><b>Elevator5500ap</b><span>Compatibilidad con paquetes de temas</span></div>
+        </a>
+        <a class="thanks-card" href="https://space.bilibili.com/3494369573210315" target="_blank" rel="noopener" data-reveal style="--d:.05s">
+          <img src="../assets/people/fengxinzi.jpg" alt="" />
+          <div><b>风信子_official</b><span>Herramienta de transparencia del menú contextual / tutorial de appx</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="download">
+    <div class="container">
+      <div class="cta-panel" data-reveal>
+        <img src="../assets/logo.svg" alt="" />
+        <div class="cta-text">
+          <h2>Obtener FireflyOS</h2>
+          <p>El paquete de instalación se ofrece a través del almacenamiento en la nube de DomeOS Team; haz clic para ir a la descarga.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="https://pan.legspcpd.top/s/OBcO" target="_blank" rel="noopener">Obtener la imagen de instalación iso</a>
+          <a class="btn btn-ghost" href="https://liu7pro.github.io/DomeOS-Team/es/">Conocer al equipo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="#">
+        <img src="../assets/logo.svg" alt="" />
+        <span>FireflyOS</span>
+      </a>
+      <p>Proyecto de simplificación y optimización de Windows de DomeOS Team, con temática de luciérnaga, que cubre Windows 7 / 8.1 / 10 / 11.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Productos</h4>
+      <a href="https://pan.legspcpd.top/s/OBcO" target="_blank" rel="noopener">Obtener FireflyOS</a>
+      <a href="#versions">Versión</a>
+      <a href="#features">Funciones y características</a>
+    </div>
+    <div class="footer-col">
+      <h4>Recursos</h4>
+      <a href="https://github.com/liu7pro/FireflyOS" target="_blank" rel="noopener">Repositorio de GitHub</a>
+      <a href="https://github.com/liu7pro/FireflyOS/releases" target="_blank" rel="noopener">Publicación de versiones</a>
+      <a href="https://github.com/liu7pro/FireflyOS/issues" target="_blank" rel="noopener">Comentarios sobre problemas</a>
+    </div>
+    <div class="footer-col">
+      <h4>Acerca de</h4>
+      <a href="https://liu7pro.github.io/DomeOS-Team/es/">Sobre el equipo</a>
+      <a href="https://liu7pro.github.io/DomeOS-Team/es/legal.html">Acuerdo de usuario y privacidad</a>
+      <a href="#versions">Requisitos del sistema</a>
+    </div>
+    <div class="footer-col">
+      <h4>Enlaces de amistad</h4>
+      <a href="https://liu7pro.github.io/FireflyOS/es/">Sitio web oficial de FireflyOS</a>
+      <a href="https://cangqiong01.github.io/" target="_blank" rel="noopener">DomeOS Technology</a>
+      <a href="https://www.legspcpd.top/" target="_blank" rel="noopener">Blog de LegspCpd</a>
+      <a href="https://blog.szyiye.cn" target="_blank" rel="noopener">Blog de szyiye</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <div class="footer-legal">
+      <a href="https://liu7pro.github.io/DomeOS-Team/es/legal.html">Privacidad</a>
+      <a href="https://liu7pro.github.io/DomeOS-Team/es/legal.html">Condiciones de uso</a>
+      <a href="https://liu7pro.github.io/DomeOS-Team/es/about.html">Marcas</a>
+      <a href="https://liu7pro.github.io/DomeOS-Team/es/">© <span id="year">2026</span> DomeOS Team</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/main.js?v=12"></script>
+<script src="../assets/glass-pointer.js?v=1"></script>
+<script src="../assets/kit/kit.js" data-site-root="/FireflyOS/" defer></script>
+</body>
+</html>
