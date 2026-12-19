@@ -265,3 +265,65 @@ html[data-color-mode="light"] {
     transform: none !important;
   }
 }
+
+/* ============================================================
+   色彩层级补强
+   主按钮已是品牌色，但 Hero 缺视觉重心、区块标题偏平。
+   ============================================================ */
+
+/* ---------- Hero 光幕 ---------- */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: -150px;
+  left: 50%;
+  width: 1040px;
+  height: 560px;
+  margin-left: -520px;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    540px 300px at 50% 44%,
+    var(--accent-g),
+    transparent 72%
+  );
+  filter: blur(26px);
+}
+
+/* ---------- 标题：品牌色渐变 ---------- */
+.hero h1 {
+  background: linear-gradient(
+    180deg,
+    var(--text) 34%,
+    color-mix(in srgb, var(--accent) 60%, transparent) 130%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.section-title {
+  background: linear-gradient(
+    180deg,
+    var(--text) 42%,
+    color-mix(in srgb, var(--accent) 46%, transparent) 126%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ---------- 主按钮：悬停保持品牌色，不再褪成浅色 ---------- */
+.btn-primary:hover {
+  background: var(--accent);
+  filter: brightness(1.08);
+}
+
+@media (max-width: 560px) {
+  .hero::before {
+    width: 680px;
+    margin-left: -340px;
+  }
+}
