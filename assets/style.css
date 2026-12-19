@@ -1251,20 +1251,6 @@ html[data-color-mode="light"] .thanks-card img {
   --accent-line: rgba(52, 211, 153, .38);
 }
 
-/* 超进化视觉层：卡片跟随光斑 */
-.card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%), var(--accent-soft), transparent 70%);
-  opacity: 0;
-  transition: opacity .35s ease;
-  pointer-events: none;
-  z-index: -1;
-}
-.card:hover::after { opacity: 1; }
-
 /* 超进化视觉层：返回顶部进度环 */
 .back-top::before {
   content: "";
