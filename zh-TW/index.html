@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh-TW" data-color-mode="light">
+<html lang="zh-TW" data-color-mode="dark">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>FireflyOS — 讓 Windows 重新發光</title>
 <meta name="description" content="FireflyOS 是 DomeOS Team 打造的 Windows 精簡最佳化版本，以流螢為主題，涵蓋 Windows 7 / 8.1 / 10 / 11，在不犧牲核心功能的前提下降低系統佔用。" />
-<meta name="theme-color" content="#ffffff" id="themeColor" />
-<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#060a10" id="themeColor" />
+<meta name="color-scheme" content="dark light" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="FireflyOS — 讓 Windows 重新發光" />
 <meta property="og:description" content="DomeOS Team 出品的 Windows 精簡最佳化版本，以流螢為主題，涵蓋 Windows 7 / 8.1 / 10 / 11。飛螢撲火，向死而生。" />
@@ -17,12 +17,12 @@
       var saved = localStorage.getItem('ff-theme');
       var mode = saved === 'light' || saved === 'dark'
         ? saved
-        : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
       document.documentElement.setAttribute('data-color-mode', mode);
     } catch (e) {}
   })();
 </script>
-<style>html{background:#ffffff}html[data-color-mode="dark"]{background:#111111}</style>
+<style>html{background:#060a10}html[data-color-mode="light"]{background:#f3faf6}</style>
 <link rel="stylesheet" href="../assets/theme.css" />
 <link rel="stylesheet" href="../assets/style.css?v=10" />
 <link rel="stylesheet" href="../assets/evolve.css?v=2" />
@@ -40,7 +40,7 @@
 <link rel="alternate" hreflang="zh-TW" href="https://liu7pro.github.io/FireflyOS/zh-TW/">
 <link rel="alternate" hreflang="x-default" href="https://liu7pro.github.io/FireflyOS/">
 <link rel="stylesheet" href="../assets/kit/kit.css">
-<link rel="stylesheet" href="../assets/ms-unify.css?v=1" />
+<link rel="stylesheet" href="../assets/ms-unify.css?v=2" />
 </head>
 <body>
 
